@@ -30,7 +30,7 @@ export function Toggle({ checked, onChange, label, description, disabled }: Togg
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={cx(
-          "relative mt-0.5 inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-200 disabled:opacity-40",
+          "relative mt-0.5 inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-200 after:absolute after:-inset-2 after:content-[''] disabled:opacity-40",
           checked ? "bg-teal-600" : "bg-beige-200",
         )}
       >

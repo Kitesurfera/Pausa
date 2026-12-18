@@ -21,7 +21,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 export default function AboutPage() {
   return (
     <>
-      <Link href="/ajustes" className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-night">
+      <Link href="/ajustes" className="-mt-2 mb-4 inline-flex items-center gap-1.5 py-2 text-sm font-medium text-ink hover:text-night">
         <ArrowLeft className="size-4" aria-hidden />
         Ajustes
       </Link>

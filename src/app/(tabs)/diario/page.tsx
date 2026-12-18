@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Tu diario" };
 export default function JournalPage() {
   return (
     <>
-      <Link href="/rutinas" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-teal-700">
+      <Link href="/rutinas" className="-mt-2 mb-2 inline-flex items-center gap-1.5 py-2 text-sm font-medium text-teal-700">
         <ArrowLeft aria-hidden className="size-4" />
         Rutinas
       </Link>

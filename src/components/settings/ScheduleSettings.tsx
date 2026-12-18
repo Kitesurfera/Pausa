@@ -105,10 +105,14 @@ function RoutineScheduleCard({ routine, schedule }: { routine: RoutineId; schedu
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft">{MOMENT_LABEL[routine]}</p>
-          <p className="text-[15px] leading-snug font-medium text-night">{definition.title}</p>
+          <p className="text-[15px] leading-snug font-medium break-words text-night">{definition.title}</p>
         </div>
-        <label htmlFor={timeId} className="sr-only">
-          Hora de la pausa de {MOMENT_LABEL[routine].toLowerCase()}
+      </div>
+
+      <div className="flex items-center justify-between gap-3">
+        <label htmlFor={timeId} className="text-[15px] font-medium text-night">
+          Hora
+          <span className="sr-only"> de la pausa de {MOMENT_LABEL[routine].toLowerCase()}</span>
         </label>
         <input
           id={timeId}
@@ -118,7 +122,7 @@ function RoutineScheduleCard({ routine, schedule }: { routine: RoutineId; schedu
           onChange={(event) => {
             if (isValidTime(event.target.value)) patch(routine, { time: event.target.value });
           }}
-          className="h-11 w-32 shrink-0 rounded-2xl border border-beige-200 bg-white px-3 text-center font-medium tabular-nums text-night focus:border-teal-500 focus:outline-none"
+          className="h-11 min-w-[8rem] shrink-0 rounded-2xl border border-beige-200 bg-white px-3 text-center font-medium tabular-nums text-night focus:border-teal-500 focus:outline-none"
         />
       </div>
 

@@ -26,14 +26,14 @@ export function InstallHint() {
           Se abrirá como una app, funcionará sin conexión
           {platform.isIOS ? " y podrá enviarte recordatorios" : ""}.
         </p>
-        <Link href="/ajustes#instalar" className="mt-2 inline-block font-semibold text-teal-700">
+        <Link href="/ajustes#instalar" className="-my-1 mt-1 inline-block py-2 font-semibold text-teal-700">
           Cómo instalarla
         </Link>
       </div>
       <button
         type="button"
         onClick={() => setDismissed(true)}
-        className="-mt-1 -mr-1 rounded-full p-1.5 text-ink-soft hover:bg-white"
+        className="-mt-2 -mr-2 rounded-full p-2.5 text-ink-soft hover:bg-white"
         aria-label="Ocultar sugerencia de instalación"
       >
         <X className="size-4" aria-hidden />

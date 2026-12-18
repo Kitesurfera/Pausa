@@ -222,9 +222,13 @@ export function RoutinePlayer({ routineId }: { routineId: SessionKind }) {
               </Link>
             )}
             {stage === "playing" && (
-              <p className={cx("truncate text-sm font-medium", theme.muted)}>
-                Paso {index + 1} de {routine.steps.length}
-              </p>
+              <>
+                <h1 className="sr-only">{routine.title}</h1>
+                <p aria-live="polite" className={cx("truncate text-sm font-medium", theme.muted)}>
+                  Paso {index + 1} de {routine.steps.length}
+                  <span className="sr-only">: {step.title}</span>
+                </p>
+              </>
             )}
             {timed ? (
               <button
