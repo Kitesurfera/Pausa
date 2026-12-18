@@ -1,0 +1,33 @@
+# Programador de recordatorios de PAUSA.
+# Llama cada 10 minutos al endpoint que envía los avisos pendientes.
+# Está inactivo hasta que definas, en GitHub › Settings › Secrets and variables › Actions:
+#   - Variable  PAUSA_URL    → URL de tu despliegue, p. ej. https://pausa.vercel.app
+#   - Secreto   CRON_SECRET  → el mismo valor que en Vercel
+# Nota: GitHub puede retrasar las ejecuciones programadas varios minutos.
+name: Recordatorios PAUSA
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: recordatorios
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    if: ${{ vars.PAUSA_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Enviar recordatorios pendientes
+        env:
+          PAUSA_URL: ${{ vars.PAUSA_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 60 --retry 2 --retry-delay 5 \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "${PAUSA_URL%/}/api/cron/reminders"
