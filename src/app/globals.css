@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/*
+ * PAUSA · Sistema visual
+ * Paleta base:
+ *   Verde salvia  #A8B9A5   Verde principal #279B91
+ *   Blanco cálido #FAF9F6   Beige           #EDE8DF
+ *   Gris texto    #626B68   Lavanda suave   #B8B0D5
+ *   Azul noche    #303B50
+ * Los tonos intermedios se derivan de la paleta para estados y contraste AA.
+ */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-cream: #faf9f6;
+  --color-ink: #626b68;
+  --color-ink-soft: #7c8582;
+
+  --color-sage-50: #f3f6f2;
+  --color-sage-100: #e5ece3;
+  --color-sage-200: #cdd9ca;
+  --color-sage-300: #a8b9a5;
+  --color-sage-500: #7f977b;
+  --color-sage-700: #546a50;
+
+  --color-teal-50: #ebf6f5;
+  --color-teal-100: #d2ecea;
+  --color-teal-200: #a6d8d3;
+  --color-teal-300: #72bfb7;
+  --color-teal-500: #279b91;
+  --color-teal-600: #228a81;
+  --color-teal-700: #1d7a72;
+  --color-teal-800: #17615b;
+
+  --color-beige-50: #f7f4ef;
+  --color-beige-100: #ede8df;
+  --color-beige-200: #e1d9cc;
+  --color-beige-300: #cfc4b2;
+
+  --color-lavender-50: #f5f3fa;
+  --color-lavender-100: #e9e6f4;
+  --color-lavender-200: #d6d1ea;
+  --color-lavender-300: #b8b0d5;
+  --color-lavender-500: #8f84bd;
+  --color-lavender-700: #5f5594;
+
+  --color-night-300: #8a93a8;
+  --color-night-400: #6b7590;
+  --color-night-500: #4a5570;
+  --color-night: #303b50;
+  --color-night-800: #283245;
+  --color-night-900: #1f2737;
+
+  --radius-4xl: 2rem;
+
+  --shadow-soft: 0 1px 2px rgb(48 59 80 / 0.04),
+    0 10px 30px -14px rgb(48 59 80 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(48 59 80 / 0.05),
+    0 18px 40px -18px rgb(48 59 80 / 0.25);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-soft-pulse: soft-pulse 4s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes soft-pulse {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.9;
+      transform: scale(1.04);
+    }
+  }
+}
+
+/* Áreas seguras del iPhone */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--color-cream);
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-feature-settings: "cv11", "ss01";
+    overscroll-behavior-y: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-night);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  [role="button"],
+  a,
+  label {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: var(--color-teal-100);
+    color: var(--color-night);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal-500);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea,
+  select {
+    /* Evita el zoom automático de iOS al enfocar campos */
+    font-size: max(16px, 1em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
