@@ -47,7 +47,7 @@ export function TodayProgress({ done, sosCount, ready }: TodayProgressProps) {
             <li
               key={id}
               className={cx(
-                "flex items-center gap-2 rounded-2xl px-3 py-2 text-sm transition-colors",
+                "flex flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 text-[13px] transition-colors",
                 isDone ? "bg-sage-50 text-sage-700" : "bg-beige-50 text-ink",
               )}
             >
@@ -60,7 +60,7 @@ export function TodayProgress({ done, sosCount, ready }: TodayProgressProps) {
               >
                 {isDone && <Check className="size-3" strokeWidth={3} />}
               </span>
-              <span className="truncate">{ROUTINES[id].moment}</span>
+              <span>{ROUTINES[id].moment}</span>
               <span className="sr-only">{isDone ? "completada" : "pendiente"}</span>
             </li>
           );
