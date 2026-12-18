@@ -51,3 +51,23 @@ export function getReminderMessage(routine: RoutineId, messageId: string): Remin
 export function isValidMessageId(routine: RoutineId, messageId: string): boolean {
   return REMINDER_MESSAGES[routine].some((m) => m.id === messageId);
 }
+
+export interface ReminderNotification {
+  title: string;
+  body: string;
+  /** Ruta que se abre al tocar el aviso. */
+  url: string;
+  tag: string;
+}
+
+/** Texto de un recordatorio tal y como se mostrará en el dispositivo. */
+export function buildReminderNotification(
+  routine: RoutineId,
+  messageId: string,
+  discreet: boolean,
+): ReminderNotification {
+  const url = `/rutinas/${routine}`;
+  const tag = `pausa-${routine}`;
+  if (discreet) return { title: DISCREET_REMINDER.title, body: DISCREET_REMINDER.text, url, tag };
+  return { title: REMINDER_TITLES[routine], body: getReminderMessage(routine, messageId).text, url, tag };
+}
