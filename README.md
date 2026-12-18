@@ -75,15 +75,23 @@ Este entorno no tenía acceso a una cuenta de Vercel, así que el despliegue no 
 
 ### 1. Importar el proyecto
 
+Todo el despliegue cabe en planes gratuitos: Vercel **Hobby** (cuenta personal, no un equipo, que exige el plan Pro), Upstash **Free** y, para el programador, GitHub Actions o cron-job.org.
+
 1. Entra en [vercel.com/new](https://vercel.com/new) e importa el repositorio de GitHub.
 2. Vercel detecta Next.js automáticamente. No hace falta cambiar los comandos de compilación.
 3. **Rama de producción:** Vercel despliega en producción la rama por defecto del repositorio. Si prefieres usar `main`, crea esa rama a partir de esta y elígela en *Project › Settings › Git › Production Branch*.
 4. Pulsa **Deploy**. En este punto la app ya funciona (rutinas, registros, evolución, uso sin conexión e instalación); solo faltan las notificaciones push.
 
-### 2. Añadir el almacenamiento de suscripciones (Upstash Redis)
+### 2. Añadir el almacenamiento de suscripciones (Upstash Redis, gratis)
 
-1. En el proyecto de Vercel, abre la pestaña *Storage* y crea una base de datos **Upstash for Redis** desde el Marketplace. El plan gratuito es suficiente.
-2. Conéctala al proyecto. Vercel crea las variables `KV_REST_API_URL` y `KV_REST_API_TOKEN` (PAUSA también acepta `UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN`).
+Crea la base de datos directamente en Upstash: el plan gratuito no pide tarjeta y basta de sobra para una app personal. PAUSA hace unas 10 000 operaciones al mes con el programador cada 10 minutos, muy por debajo del límite gratuito.
+
+1. Entra en [console.upstash.com](https://console.upstash.com) y regístrate (por ejemplo, con tu cuenta de GitHub).
+2. Pulsa **Create Database**: pon un nombre (p. ej. `pausa`), elige la región más cercana a la de Vercel (por defecto Vercel usa Washington D. C., `us-east-1`) y el plan **Free**.
+3. En la página de la base de datos, en la sección **REST API**, copia `UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN`.
+4. Añádelas en Vercel como variables de entorno (paso siguiente).
+
+Si prefieres la integración del Marketplace de Vercel (*Storage › Upstash for Redis*), también funciona: crea `KV_REST_API_URL` y `KV_REST_API_TOKEN`, que PAUSA reconoce. Si al hacerlo te pide un pago, usa el camino de arriba.
 
 ### 3. Añadir las variables de entorno
 
@@ -95,6 +103,8 @@ En *Project › Settings › Environment Variables* (entorno **Production**):
 | `VAPID_PRIVATE_KEY` | clave privada del mismo comando (**nunca** con prefijo `NEXT_PUBLIC_`) |
 | `VAPID_SUBJECT` | `mailto:tu-correo@ejemplo.com` |
 | `CRON_SECRET` | una cadena aleatoria de 16 caracteres o más (`openssl rand -base64 32`) |
+| `UPSTASH_REDIS_REST_URL` | la URL REST de tu base de datos de Upstash |
+| `UPSTASH_REDIS_REST_TOKEN` | el token REST de tu base de datos de Upstash |
 
 Genera las claves VAPID **una sola vez**: si las cambias, todos los dispositivos tendrán que volver a activar las notificaciones.
 
